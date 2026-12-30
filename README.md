@@ -2,7 +2,7 @@
 
 Groups Indian mutual funds by how their prices behave, and compares those groups with the funds' official categories.
 
-**[Open the demo](https://mutual-fund-explorer-chi.vercel.app)**
+**[Open the demo](https://mutual-fund-explorer-chi.vercel.app)** or the [Streamlit version](https://mutual-fund-explorer.streamlit.app), which may take a moment to wake up.
 
 This is a learning project. It is not investment advice.
 
@@ -40,7 +40,7 @@ To see the demo on your own computer, run this and open http://127.0.0.1:8700:
 python -m http.server 8700 --bind 127.0.0.1 --directory site
 ```
 
-There is also a Streamlit version of the demo, which shows the same results:
+To run the Streamlit version, which shows the same results:
 
 ```powershell
 .venv\Scripts\python -m pip install -r streamlit_demo/requirements.txt
