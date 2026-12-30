@@ -83,3 +83,9 @@ Prices that mfapi.in has wrong are corrected from AMFI's records, in `CORRECTION
 - The final test covers only 12 months, and funds tend to move together, so one unusual month can decide the result.
 - Volatility is slightly high for Liquid funds, because Monday's price includes three days of interest.
 - A fund's category is the one it has today. It may have been different five years ago.
+
+## Licence
+
+The code and lessons are under the [MIT licence](LICENSE).
+
+It does not cover the Marcellus and Instrument Sans fonts in `site/`, which have their own licences beside them, or the fund data, which comes from the sources listed under Data.
