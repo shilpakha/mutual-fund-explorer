@@ -2,6 +2,8 @@
 
 Groups Indian mutual funds by how their prices behave, and compares those groups with the funds' official categories.
 
+**[Open the demo](https://mutual-fund-explorer-chi.vercel.app)**
+
 This is a learning project. It is not investment advice.
 
 ## Plan
@@ -10,7 +12,9 @@ This is a learning project. It is not investment advice.
 - [x] 2. Calculate features for each fund, such as return, volatility and largest fall
 - [x] 3. Group similar funds and compare the groups with the official categories
 - [x] 4. Predict next month's volatility, and compare the model with a simple guess
-- [x] 5. Build a demo page
+- [x] 5. Publish a demo
+
+Each step has a short lesson in `lessons/`.
 
 ## Run it
 
@@ -30,7 +34,7 @@ py -V:3.14 -m venv .venv
 
 `collect.py` takes a few minutes. If it stops, run it again the same day and it carries on where it left off.
 
-To see the demo, run this and open http://127.0.0.1:8700:
+To see the demo on your own computer, run this and open http://127.0.0.1:8700:
 
 ```powershell
 python -m http.server 8700 --bind 127.0.0.1 --directory site
