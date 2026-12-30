@@ -8,7 +8,7 @@ This is a learning project. It is not investment advice.
 
 - [x] 1. Collect five years of daily prices
 - [x] 2. Calculate features for each fund, such as return, volatility and largest fall
-- [ ] 3. Group similar funds and compare the groups with the official categories
+- [x] 3. Group similar funds and compare the groups with the official categories
 - [ ] 4. Predict next month's volatility, and compare the model with a simple guess
 - [ ] 5. Publish a demo
 
@@ -22,10 +22,21 @@ py -V:3.14 -m venv .venv
 .venv\Scripts\python collect.py
 .venv\Scripts\python check.py
 .venv\Scripts\python features.py
+.venv\Scripts\python groups.py
 .venv\Scripts\python -m pytest
 ```
 
 `collect.py` takes a few minutes. If it stops, run it again the same day and it carries on where it left off.
+
+## What it shows so far
+
+Funds were grouped by return, volatility and how closely they move with other funds, without using their official categories.
+
+- The 12 official categories behave like about five groups. Large Cap, Flexi Cap and ELSS funds mostly land together.
+- 178 of the 203 funds landed in the same group as most of their category. The other 25 are listed by `groups.py`.
+- Among mostly-share funds, volatility in the first half of the period says a lot about the second half (rank correlation 0.81). Return says almost nothing (-0.16).
+
+These results describe one sample over one five-year period.
 
 ## Data
 
@@ -44,5 +55,7 @@ Prices that mfapi.in has wrong are corrected from AMFI's records, in `CORRECTION
 
 - Only funds that still exist are included. Funds that closed or merged are missing, and they may have done worse, so average returns here can look better than they really were. This is called survivorship bias.
 - Funds need five years of history, so newer funds are missing.
+- The number of groups is a choice. Five was chosen because the groups are steady and easy to explain, but the separation score alone favours two.
+- The two mostly-share groups differ mainly in past return, which did not last from one half of the period to the next.
 - Volatility is slightly high for Liquid funds, because Monday's price includes three days of interest.
 - A fund's category is the one it has today. It may have been different five years ago.
