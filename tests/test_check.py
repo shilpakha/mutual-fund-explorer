@@ -1,0 +1,18 @@
+import pandas as pd
+
+from check import find_problems, growth_by_category
+
+DAYS = pd.to_datetime(["2026-01-01", "2026-01-02", "2026-01-30"])
+
+
+def test_finds_jumps_and_gaps_within_each_fund():
+    prices = pd.DataFrame({"code": [1, 1, 1, 2, 2], "date": [*DAYS, *DAYS[:2]], "nav": [100, 50, 50, 900, 901]})
+    found = find_problems(prices)
+    assert found["code"].tolist() == [1, 1]  # a halved price, then a 28-day gap
+
+
+def test_growth_starts_at_100_and_uses_the_middle_fund():
+    prices = pd.DataFrame({"code": [1, 1, 2, 2, 3, 3], "date": [*DAYS[:2]] * 3, "nav": [10, 11, 50, 60, 20, 80]})
+    funds = pd.DataFrame({"code": [1, 2, 3], "category": ["A"] * 3})
+    growth = growth_by_category(funds, prices)["A"]
+    assert growth.round(6).tolist() == [100, 120]
