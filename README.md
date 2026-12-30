@@ -40,6 +40,13 @@ To see the demo on your own computer, run this and open http://127.0.0.1:8700:
 python -m http.server 8700 --bind 127.0.0.1 --directory site
 ```
 
+There is also a Streamlit version of the demo, which shows the same results:
+
+```powershell
+.venv\Scripts\python -m pip install -r streamlit_demo/requirements.txt
+.venv\Scripts\python -m streamlit run streamlit_demo/app.py
+```
+
 ## What it shows
 
 Funds were grouped by return, volatility and how closely they move with other funds, without using their official categories.
