@@ -10,7 +10,7 @@ This is a learning project. It is not investment advice.
 - [x] 2. Calculate features for each fund, such as return, volatility and largest fall
 - [x] 3. Group similar funds and compare the groups with the official categories
 - [x] 4. Predict next month's volatility, and compare the model with a simple guess
-- [ ] 5. Publish a demo
+- [x] 5. Build a demo page
 
 ## Run it
 
@@ -24,12 +24,19 @@ py -V:3.14 -m venv .venv
 .venv\Scripts\python features.py
 .venv\Scripts\python groups.py
 .venv\Scripts\python predict.py
+.venv\Scripts\python export.py
 .venv\Scripts\python -m pytest
 ```
 
 `collect.py` takes a few minutes. If it stops, run it again the same day and it carries on where it left off.
 
-## What it shows so far
+To see the demo, run this and open http://127.0.0.1:8700:
+
+```powershell
+python -m http.server 8700 --bind 127.0.0.1 --directory site
+```
+
+## What it shows
 
 Funds were grouped by return, volatility and how closely they move with other funds, without using their official categories.
 

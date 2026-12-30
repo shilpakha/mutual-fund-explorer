@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mutual Fund Behaviour Explorer</title>
+  <meta name="description" content="Search Indian mutual funds and see which ones behave alike, based on five years of prices.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%2316243a'/><circle cx='10' cy='21' r='4' fill='white'/><circle cx='21' cy='11' r='4' fill='white'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Mutual Fund Behaviour Explorer</h1>
+      <p class="lead">Search <span id="count">Indian mutual</span> funds and see which ones behave alike, based on five years of prices.</p>
+      <p>A machine learning project by <a href="https://shilpa-khadilkar.vercel.app">Shilpa Khadilkar</a>. For learning only, not investment advice.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="problem" role="alert" hidden></p>
+
+    <section aria-label="Explore a fund">
+      <form id="search">
+        <label for="fund">Find a fund</label>
+        <input id="fund" list="names" autocomplete="off" placeholder="Type part of a name, such as Flexi Cap">
+        <datalist id="names"></datalist>
+        <p id="hint" role="status"></p>
+      </form>
+      <div class="explore">
+        <figure>
+          <div id="chart"></div>
+          <figcaption>Each dot is one fund. Select a dot to see its details. The large dot is the chosen fund, and the other coloured dots are in its group.</figcaption>
+        </figure>
+        <div id="detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What the model found</h2>
+      <p>The model grouped funds by yearly return, volatility and how closely they move with other funds. It never saw their official categories. The number of funds from each category in each group is shown below. <span id="unusual"></span></p>
+      <div class="scroll"><table id="matrix"></table></div>
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>Risk lasted. Return did not.</h2>
+        <p>The five years were split in half, and funds that hold mostly shares were ranked in each half. A score of 1 means the same order both times, and 0 means no link.</p>
+        <table id="lasting"></table>
+        <p>High past return was no sign of high return later.</p>
+      </div>
+      <div>
+        <h2>Predicting volatility did not work</h2>
+        <p>A model was trained to predict each fund’s volatility for the next month. It won the year used to choose it, then lost the final test to a simple guess. The figures show how far out each method typically was, so lower is better.</p>
+        <table id="scores"></table>
+        <p>In March 2026 volatility rose across the whole market at once. The model relied on calmer earlier months and missed it.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Limits</h2>
+      <ul>
+        <li>Only funds that still exist are included. Funds that closed may have done worse, so returns here can look better than they really were.</li>
+        <li>The funds are a random sample from 12 categories, with at least five years of history. Direct plans with the growth option are used.</li>
+        <li>Using five groups was a choice. Another number would draw the lines differently.</li>
+        <li>Everything here describes the past.</li>
+      </ul>
+    </section>
+
+    <section>
+      <details>
+        <summary>See all funds in a table</summary>
+        <div class="scroll"><table id="all"></table></div>
+      </details>
+    </section>
+  </main>
+
+  <footer><div class="wrap">
+    <p>Prices from <span id="dates">five years</span>. Fund list from AMFI, prices from mfapi.in. This project is not connected with either.</p>
+  </div></footer>
+</body>
+</html>

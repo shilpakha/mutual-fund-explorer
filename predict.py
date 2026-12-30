@@ -111,9 +111,9 @@ def main():
     print(f"{len(examples):,} examples: {examples['code'].nunique()} funds, {months[0]} to {months[-1]}")
 
     print(f"\nChoosing a model on {choice[0]} to {choice[-1]}. Typical error:")
-    _, errors = score(examples, choice, [*GUESSES, *MODELS])
-    print(errors.round(1).to_string())
-    model = errors[list(MODELS)].idxmin()
+    _, choosing = score(examples, choice, [*GUESSES, *MODELS])
+    print(choosing.round(1).to_string())
+    model = choosing[list(MODELS)].idxmin()
 
     print(f"\nFinal test of the {model.lower()} on {test[0]} to {test[-1]}. Typical error:")
     predictions, errors = score(examples, test, [*GUESSES, model])
@@ -135,6 +135,8 @@ def main():
     rows[["code", "month"]].assign(
         actual=np.exp(rows["actual"]).round(3), predicted=np.exp(predictions[model]).round(3)).to_csv(
         DATA / "predictions.csv", index=False)
+    pd.DataFrame({"choosing": choosing, "final": errors}).reindex([*GUESSES, *MODELS]).round(1).to_csv(
+        DATA / "scores.csv", index_label="method")
     draw(by_month, model)
     print(f"\nSaved {DATA / 'predictions.csv'} and prediction.png")
 
