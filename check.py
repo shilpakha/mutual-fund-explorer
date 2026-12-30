@@ -29,6 +29,20 @@ def find_problems(prices):
     return checked[(checked["change"].abs() > BIG_MOVE) | (checked["gap"] > LONG_GAP)]
 
 
+def find_blips(prices):
+    """List one-day moves that are huge for that fund and undone the next day.
+
+    A 0.5% fall is nothing for a Small Cap fund but very strange for a Liquid one,
+    so each move is compared with the fund's own usual move.
+    """
+    prices = prices.sort_values(["code", "date"])
+    change = prices.groupby("code")["nav"].pct_change()
+    following = change.groupby(prices["code"]).shift(-1)
+    usual = change.abs().groupby(prices["code"]).transform("median")
+    undone = (change * following < 0) & ((change + following).abs() < 0.25 * change.abs())
+    return prices.assign(change=change)[(change.abs() > 10 * usual) & undone]
+
+
 def growth_by_category(funds, prices):
     """Value over time of 100 rupees in the middle (median) fund of each category."""
     table = prices.pivot(index="date", columns="code", values="nav").ffill().dropna()
@@ -45,6 +59,11 @@ def main():
     print(f"\nPossible data faults: {len(problems)}")
     if len(problems):
         print(problems[["name", "date", "nav", "change", "gap"]].to_string(index=False))
+
+    blips = find_blips(prices).merge(funds, on="code")
+    print(f"\nOne-day blips to compare with AMFI's records: {len(blips)}")
+    if len(blips):
+        print(blips[["code", "name", "date", "nav", "change"]].to_string(index=False))
 
     growth = growth_by_category(funds, prices)
     print("\nWhat 100 rupees became in the middle fund of each category:")

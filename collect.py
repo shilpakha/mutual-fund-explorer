@@ -36,6 +36,9 @@ CATEGORIES = {
     "Liquid": r"(Debt Scheme|Income/Debt Oriented Schemes) - Liquid Fund",
 }
 
+# Prices that mfapi.in has wrong, replaced with the figure in AMFI's own records.
+CORRECTIONS = {(148841, "2024-02-08"): 1158.1224}
+
 
 def tidy_category(heading):
     """Turn an AMFI heading into one of our category names, or None if we don't use it."""
@@ -155,6 +158,9 @@ def main():
                     history = history[(history["date"] >= start) & (history["date"] <= latest)]
                     if history.empty or history["date"].max() < latest - pd.Timedelta(days=15):
                         continue
+                    for (code, day), nav in CORRECTIONS.items():
+                        if code == fund["code"]:
+                            history.loc[history["date"] == day, "nav"] = nav
                     history, splits = adjust_for_splits(history)
                     for day in splits:
                         print(f"  adjusted a unit split: {fund['name']}, {day:%d %b %Y}")
